@@ -10,7 +10,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 | --- | --- | --- |
 | ユーザー向け入口 | `README.src.md` / `README.en.src.md`, `docs/start-here.md` | README生成物は直接編集しない |
 | 機能一覧 | `docs/features.md` / `docs/features.en.md`, `docs/feature-capabilities.md` | 利用者向け案内と検証Evidenceを分ける |
-| リリース基準・履歴 | `docs/history/releases.md`, `CHANGELOG.md` | 現行基準はv1.2.4、古い仕様はhistoryへ |
+| リリース基準・履歴 | `docs/changes/releases.md`, `CHANGELOG.md` | 現行基準はv1.2.4、古い仕様はhistoryへ |
 | OS別インストール | `docs/install/` | READMEと導入ツアーはこの手順へ案内 |
 | 公開ドキュメントサイト | `website/`, `scripts/build-landing.ts` | 明示した公開リストからMarkdownを生成／解析と作業計画は検索に混ぜない |
 | プライバシーとデータ | `docs/user-guide/privacy-and-data.md` | 保存先・AI送信・サポートログの注意 |
@@ -27,7 +27,7 @@ Vyline の文書は「現在仕様」「調査記録」「作業計画」を混�
 | 調査履歴 | `docs-internal/analysis/` | 現在仕様の正本にはしない |
 | 進捗 / 計画 | `docs-internal/tasks/STATUS.md`, `docs-internal/tasks/PHASES.md`, `docs-internal/tasks/` | 実装済み断言の根拠にはしない |
 | セッション記録 | `docs-internal/sessions/`, `docs-internal/reports/` | 歴史記録／現在仕様と区別する |
-| 新規文書の形式 | `docs/DOCS_FORMAT.md`, `docs/templates/` | 既存文書の機械的な全面変換はしない |
+| 新規文書の形式 | `docs/DOCS_FORMAT.md`, `docs-internal/templates/` | 既存文書の機械的な全面変換はしない |
 
 ## フォルダの役割
 

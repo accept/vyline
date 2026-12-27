@@ -60,5 +60,5 @@ bun run build
 
 ## 関連ドキュメント
 
-- [開発ガイド](../development.md)
-- [アーキテクチャ](../architecture.md)
+- [開発ガイド](../../docs/development.md)
+- [アーキテクチャ](../../docs/architecture.md)

@@ -35,7 +35,7 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [openchat-square.md](./openchat-square.md) / [English](./openchat-square.en.md) | OpenChat / Square（Beta） |
 | [ai-agent-beta.md](./ai-agent-beta.md) | Agent I（Beta） |
 | [i18n.md](./i18n.md) / [English](./i18n.en.md) | UI の多言語対応 |
-| [history/releases.md](./history/releases.md) / [English](./history/releases.en.md) | リリース履歴と基準版 |
+| [changes/releases.md](./changes/releases.md) / [English](./changes/releases.en.md) | リリース履歴と基準版 |
 | [maintainers.md](./maintainers.md) / [English](./maintainers.en.md) | メンテナーと支援 |
 
 ## 運用する
@@ -83,7 +83,7 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | [developers/backend-cli.md](./developers/backend-cli.md) | GUI なしでアカウント・履歴・既読を操作する `bun run cli` |
 | [protocol/dictionary.md](./protocol/dictionary.md) | RPC 辞書と Desktop 検証表 |
 | [tools/vyline-search.md](./tools/vyline-search.md) | Desktop 解析ツール（[免責](./tools/DISCLAIMER.md)、[unpack](./tools/unpack.md)、[find-native](./tools/find-native-symbol.md)、[delta](./tools/desktop-delta.md)） |
-| [templates/](./templates/) | 新規ドキュメントの雛形 |
+| [templates/](../docs-internal/templates/) | 新規ドキュメントの雛形 |
 | [../CHANGELOG.md](../CHANGELOG.md) | 変更履歴 |
 
 パッケージごとの説明は各パッケージの README にあります: [protocol](../packages/protocol/README.md)、[themes](../packages/themes/README.md)、[cli](../packages/cli/README.md)、[Cloudflare 構成](../cloudflare/README.md)。
@@ -96,8 +96,8 @@ Vyline のドキュメントはすべてこの `docs/` にあります。入口�
 | --- | --- |
 | [analysis/](../docs-internal/analysis/README.md) | 機能別の解析メモ |
 | [design/](./design/) | 設計メモと監査 |
-| [tasks/STATUS.md](../docs-internal/tasks/STATUS.md) / [PHASES.md](../docs-internal/tasks/PHASES.md) | 進捗ボードとフェーズの受け入れ条件 |
+| [../docs-internal/tasks/STATUS.md](../docs-internal/tasks/STATUS.md) / [PHASES.md](../docs-internal/tasks/PHASES.md) | 進捗ボードとフェーズの受け入れ条件 |
 | [tasks/](../docs-internal/tasks/) | 個別の計画と残作業 |
 | [sessions/](../docs-internal/sessions/) | 作業セッションの記録 |
 | [reports/](../docs-internal/reports/README.md) | `bun run vyline:delta` の出力先 |
-| [history/v0.5.0.md](./history/v0.5.0.md) | v0.5.0-beta からの移行メモ |
+| [../docs-internal/history/v0.5.0.md](../docs-internal/history/v0.5.0.md) | v0.5.0-beta からの移行メモ |

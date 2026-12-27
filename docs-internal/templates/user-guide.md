@@ -48,4 +48,4 @@ bun run vyl snapshot create before-<task-name>
 
 ## 関連ドキュメント
 
-- [ドキュメント索引](../README.md)
+- [ドキュメント索引](../../docs/README.md)

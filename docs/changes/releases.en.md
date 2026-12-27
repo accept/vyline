@@ -38,7 +38,7 @@ Consolidated functionality and quality improvements since v0.8.0-beta and establ
 
 ## v0.5.0-beta — Sync and public API transition
 
-v0.5.0-beta was a breaking migration from v0.4.x. Current users generally do not need this historical information. See the [legacy migration note](./v0.5.0.en.md).
+v0.5.0-beta was a breaking migration from v0.4.x. Current users generally do not need this historical information. See the [legacy migration note](../../docs-internal/history/v0.5.0.en.md).
 
 ## Full changelog
 
