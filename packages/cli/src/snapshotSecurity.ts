@@ -10,6 +10,8 @@ export function validateSnapshotArchiveEntries(entries: string[]): void {
     throw new Error(`Snapshot contains too many files (limit: ${MAX_SNAPSHOT_FILES})`);
   }
   for (const rawEntry of entries) {
+    // `tar -C <stage> .` が最初に入れる、展開先そのもの。
+    if (rawEntry === "./") continue;
     const entry = rawEntry.replaceAll("\\", "/").replace(/^\.\//, "");
     if (!entry || entry.startsWith("/") || /^[A-Za-z]:\//.test(entry)) {
       throw new Error(`Unsafe snapshot path: ${rawEntry}`);
