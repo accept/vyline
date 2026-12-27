@@ -36,4 +36,4 @@ Vyline のドキュメントを増やすときの薄い型です。既存ドキ�
 何のための文書かを短く書く。
 ```
 
-詳しい運用ルールは [../DOCS_FORMAT.md](../DOCS_FORMAT.md) を参照してください。
+詳しい運用ルールは [../DOCS_FORMAT.md](../../docs/DOCS_FORMAT.md) を参照してください。
