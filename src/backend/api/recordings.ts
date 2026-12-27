@@ -37,10 +37,17 @@ function formatDateYYYYMMDD(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+/**
+ * 読まない残りを捨てる。作り直した Request の本文では、Bun の cancel() が終わらないことがあるので待たない。
+ */
+function discard(body: { cancel(): Promise<void> } | null): void {
+  void body?.cancel().catch(() => {});
+}
+
 async function boundedBody(request: Request, limit: number): Promise<Uint8Array> {
   const declared = request.headers.get("content-length");
   if (declared && (!/^\d+$/.test(declared) || Number(declared) > limit)) {
-    await request.body?.cancel();
+    discard(request.body);
     throw new RecordingError("送信データが大きすぎます", 413);
   }
   if (!request.body) return new Uint8Array();
@@ -61,7 +68,7 @@ async function boundedBody(request: Request, limit: number): Promise<Uint8Array>
     }
     return buffer.subarray(0, count);
   } catch (error) {
-    await reader.cancel().catch(() => {});
+    discard(reader);
     throw error;
   } finally {
     clearTimeout(timer);
@@ -90,7 +97,7 @@ function createRecordingRouter() {
     const body = ["POST", "PUT", "PATCH"].includes(c.req.method);
     const mutation = body || c.req.method === "DELETE";
     if ((body && receiving >= 4) || (mutation && mutating >= 16)) {
-      await c.req.raw.body?.cancel();
+      discard(c.req.raw.body);
       return fail(c, 429, "記録データを処理中です。再試行してください");
     }
     if (body) receiving++;
