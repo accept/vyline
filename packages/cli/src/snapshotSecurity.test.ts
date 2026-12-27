@@ -15,7 +15,12 @@ describe("snapshot restore safety", () => {
 
   it("allows only the snapshot payload and manifest", () => {
     expect(() =>
-      validateSnapshotArchiveEntries(["payload/", "payload/accounts/data.json", "manifest.json"]),
+      validateSnapshotArchiveEntries([
+        "./",
+        "./payload/",
+        "payload/accounts/data.json",
+        "manifest.json",
+      ]),
     ).not.toThrow();
     expect(() => validateSnapshotArchiveEntries(["README.md"])).toThrow();
   });

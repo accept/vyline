@@ -34,6 +34,16 @@ describe.skipIf(process.platform === "win32")("snapshot permissions", () => {
     expect(await readdir(join(root, "tmp"))).toEqual([]);
   });
 
+  test("a created snapshot can be restored", async () => {
+    expect(vyl(create).exitCode).toBe(0);
+    const [archive] = await readdir(join(root, "snapshots"));
+    const restore = vyl(`restore snapshots/${archive} --data-dir restored`);
+    expect(restore.stderr.toString()).toBe("");
+    expect(restore.exitCode).toBe(0);
+    expect(await readFile(join(root, "restored", "secret.json"), "utf8")).toBe("{}");
+    expect(await mode("restored", "secret.json")).toBe(0o600);
+  });
+
   test("the working copy is private, and removed when tar fails", async () => {
     await mkdir(join(root, "bin"));
     // -czf <archive> -C <stage> .
