@@ -79,6 +79,9 @@ export function ensureSubdeviceAuthCookies(): void {
   // 同一ホストの他サービスへ漏れる面を最小化する。LAN は平文 HTTP のため Secure は付けられない
   // （付けるとブラウザが cookie を拒否する）。
   const write = (name: string, value: string | null) => {
+    // 旧 path=/api/line/ の cookie が残ると、ペアリングし直したときに
+    // 古いトークンが先に送られて 401 になるため、書き込みのたびに消す。
+    document.cookie = `${name}=; path=/api/line/; Max-Age=0`;
     document.cookie = value
       ? `${name}=${encodeURIComponent(value)}; path=/api/; SameSite=Lax`
       : `${name}=; path=/api/; Max-Age=0`;

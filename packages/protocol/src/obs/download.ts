@@ -60,9 +60,6 @@ export async function downloadObsMessageBytes(
   const ab = await blob.arrayBuffer();
   return {
     bytes: new Uint8Array(ab),
-    contentType:
-      blob.type && blob.type !== "application/octet-stream"
-        ? blob.type
-        : opts.fallbackMime || blob.type || "application/octet-stream",
+    contentType: blob.type || opts.fallbackMime || "application/octet-stream",
   };
 }

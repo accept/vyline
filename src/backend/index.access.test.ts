@@ -85,6 +85,9 @@ if (process.env.VYLINE_ACCESS_TEST_CHILD !== "1") {
     const paired = await completePairing(token, accountId, "ios", installationId);
     return {
       id: paired!.device.id,
+      cookie:
+        `vyline-sd-token=${encodeURIComponent(paired!.sessionToken)}; ` +
+        `vyline-sd-installation=${encodeURIComponent(installationId)}`,
       headers: {
         authorization: `Bearer ${paired!.sessionToken}`,
         "x-vyline-installation-id": installationId,
@@ -198,6 +201,41 @@ if (process.env.VYLINE_ACCESS_TEST_CHILD !== "1") {
     expect(upgrades).toBe(0);
     await remote(path("account-a"), { headers: { ...ws, ...headers } });
     expect(upgrades).toBe(1);
+  });
+
+  test("cookie auth reaches message media but not other accounts", async () => {
+    const { cookie } = await pair("account-a");
+    const media = (account: string, headers: Record<string, string>) =>
+      remote(`/api/line/${account}/media/chat/message`, { headers });
+    // cookie 無しではゲートで止まる
+    const refused = await media("account-a", {});
+    expect(refused.status).toBe(401);
+    expect(await refused.json()).toMatchObject({
+      error: "subdevice authentication required",
+    });
+    // cookie があればゲートを通り、メディア処理まで進む (未ログインの応答になる)
+    const own = await media("account-a", { cookie });
+    expect(await own.json()).toMatchObject({ error: "not logged in" });
+    // 別アカウントには使えない
+    const other = await media("account-b", { cookie });
+    expect(other.status).toBe(403);
+    expect(await other.json()).toMatchObject({ error: "subdevice account mismatch" });
+  });
+
+  test("the call WebSocket accepts cookie auth on both paths", async () => {
+    const { cookie } = await pair("account-a");
+    const ws = { upgrade: "websocket", origin: "http://vyline.test", host: "vyline.test" };
+    // 関係ない cookie の不正な % エンコードで接続が落ちないこと
+    const headers = { ...ws, cookie: `other=100%; ${cookie}` };
+    const before = upgrades;
+    await remote("/api/line/account-a/call/ws?sessionId=s", { headers });
+    await remote("/line/account-a/call/ws?sessionId=s", { headers });
+    expect(upgrades).toBe(before + 2);
+    expect((await remote("/api/line/account-a/call/ws?sessionId=s", { headers: ws })).status).toBe(
+      401,
+    );
+    expect((await remote("/api/line/account-b/call/ws?sessionId=s", { headers })).status).toBe(403);
+    expect(upgrades).toBe(before + 2);
   });
 
   // 上のテストは upgrade を差し替えているため、本物の接続はここで確かめる。
