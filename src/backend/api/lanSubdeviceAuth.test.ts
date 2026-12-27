@@ -71,6 +71,7 @@ describe("subdevice cookie auth routes", () => {
       req: {
         method,
         path,
+        raw: { headers: new Headers({ cookie }) },
         header: (name: string) => (name.toLowerCase() === "cookie" ? cookie : undefined),
       },
     }) as never;
